@@ -4,6 +4,7 @@ package com.izvoc.barber.Entities;
 
 import jakarta.persistence.*;
 
+import java.util.List;
 import java.util.Objects;
 
 
@@ -19,6 +20,15 @@ public class Products {
     private String name;
     private Double price;
 
+
+    //produtos e profissional
+    @ManyToMany(mappedBy="products")
+    private List<Profissional> profissional;
+
+
+    //produtos e clients
+    @ManyToMany(mappedBy="products")
+    private List<Clients> clients;
 
 
     public Products(){

@@ -3,15 +3,15 @@ package com.izvoc.barber.DTO;
 public class AvaliacaoDTO {
     private Long id;
 
-    private String avaliacao;
+    private String comentario;
 
 
     public AvaliacaoDTO (){}
 
 
-    public AvaliacaoDTO(Long id, String avaliacao) {
+    public AvaliacaoDTO(Long id, String comentario) {
         this.id = id;
-        this.avaliacao = avaliacao;
+        this.comentario = comentario;
     }
 
 
@@ -19,7 +19,7 @@ public class AvaliacaoDTO {
         return id;
     }
 
-    public String getAvaliacao() {
-        return avaliacao;
+    public String getComentario() {
+        return comentario;
     }
 }

@@ -4,6 +4,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @Table( name="tb_clients")
@@ -23,6 +25,33 @@ public class Clients {
     private String email;
     @Column(unique = true, nullable = false)
     private String CPF;
+
+
+
+    //cliente e avaliacao
+    @OneToMany(mappedBy="clients" )
+    private List<Avaliacao> avaliacao;
+
+
+    //cliente e profissional
+
+    @ManyToOne
+    @JoinColumn(name ="profissional_id")
+    private Profissional profissional;
+
+
+
+
+
+    //produtos clients
+    @ManyToMany
+    @JoinTable(
+            name= "clients_products",
+            joinColumns =  @JoinColumn( name = "clients_id"),
+            inverseJoinColumns = @JoinColumn(name ="products_id")
+    )
+    private List<Products> products ;
+
 
 
     public Clients(){}

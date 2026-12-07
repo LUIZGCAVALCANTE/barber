@@ -89,7 +89,7 @@ public ClientsDTO ClientUpdate(   ClientsDTO clientsDTO, Long id){
 
 
 public ClientsDTO deleteUserId(Long id){
-    Clients client = CRepository.findById(id).orElseThrow(()-> new RuntimeException("Cliente inexistente"));
+    Clients client = CRepository.findById(id).orElseThrow(()-> new RuntimeException("Cliente Não encontrado ou já deletado"));
 
     ClientsDTO dto = new ClientsDTO(
             client.getId(),

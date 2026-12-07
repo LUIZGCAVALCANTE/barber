@@ -3,6 +3,7 @@ package com.izvoc.barber.Entities;
 
 import jakarta.persistence.*;
 
+import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -18,6 +19,29 @@ public class Profissional {
     private String email;
     @Column(unique = true, nullable = false)
     private String CPF;
+
+
+
+    //produtos e profissional
+
+            @ManyToMany
+            @JoinTable(name = "profissional_products",
+            joinColumns = @JoinColumn(name="profissional_id"),
+                    inverseJoinColumns = @JoinColumn(name= "products_id")
+            )
+            private List<Products> products;
+
+
+    //cliente e profissional
+
+    @OneToMany(mappedBy="profissional")
+            private List<Clients> clients;
+
+
+
+
+
+    // constructor, getter, setter, toString.
 
     public Profissional(){
 

@@ -11,6 +11,7 @@ public class BarberApplication {
 
 
 		System.out.print("Estou na busca ");
+		System.out.print("Quase la");
 
 
 

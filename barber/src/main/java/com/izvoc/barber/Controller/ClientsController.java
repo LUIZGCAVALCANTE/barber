@@ -3,7 +3,9 @@ package com.izvoc.barber.Controller;
 import com.izvoc.barber.DTO.ClientsDTO;
 import com.izvoc.barber.Entities.Clients;
 import com.izvoc.barber.Service.ClientsService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,37 +18,38 @@ public class ClientsController {
     private ClientsService ClientsService;
 
     @PostMapping("/newclients")
-    public ClientsDTO InsertClient(@RequestBody ClientsDTO clientsDTO){
+    public  ResponseEntity <ClientsDTO> InsertClient(@Valid @RequestBody ClientsDTO clientsDTO){
 
 
-        return ClientsService.InsertClient(clientsDTO);
+        return ResponseEntity.ok(ClientsService.InsertClient(clientsDTO));
 
     }
 
     @GetMapping("/getallclients")
-    public List <ClientsDTO> getAll(){
+    public ResponseEntity <List <ClientsDTO>> getAll(){
 
-        return ClientsService.getAll();
-
+        return ResponseEntity.ok(         ClientsService.getAll()
+);
     }
 
     @GetMapping("/clients/{id}")
-    public ClientsDTO getId(@PathVariable Long id){
+    public ResponseEntity<ClientsDTO> getById(@PathVariable Long id) {
 
+        ClientsDTO client = ClientsService.getId(id);
 
-        return ClientsService.getId(id);
+        return ResponseEntity.ok(client);
     }
 
     @PutMapping("update/{id}")
-    public ClientsDTO ClientUpdate(  @RequestBody ClientsDTO clientsDTO, @PathVariable Long id){
+    public ClientsDTO ClientUpdate(@Valid @RequestBody ClientsDTO clientsDTO, @PathVariable Long id){
 
         return ClientsService.ClientUpdate(clientsDTO, id);
     }
 
     @DeleteMapping("/dell/{id}")
 
-    public ClientsDTO deleteUserId(@PathVariable Long id){
-        return ClientsService.deleteUserId(id);
+    public ResponseEntity <ClientsDTO> deleteUserId(@PathVariable Long id){
+        return ResponseEntity.ok(ClientsService.deleteUserId(id));
     }
 
 }

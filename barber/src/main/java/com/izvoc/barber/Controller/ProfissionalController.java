@@ -31,14 +31,18 @@ public class ProfissionalController {
 
         return ProService.getAll();
     }
-    @GetMapping("/get/{id}")
 
+    @GetMapping("/get/{id}")
     public ProfissionalDTO getId(@PathVariable Long id){
 
         return ProService.getId(id);
 
     }
 
-
+    @PutMapping("/att/{id}")
+    public ProfissionalDTO UpProfissional(@RequestBody   ProfissionalDTO proDTO,
+                                          @PathVariable Long id){
+        return ProService.UpProfissional(proDTO, id);
+    }
 
 }

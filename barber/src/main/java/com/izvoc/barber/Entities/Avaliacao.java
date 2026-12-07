@@ -1,18 +1,35 @@
 package com.izvoc.barber.Entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @Entity
+@Table(name= "tb_avaliacoes")
 public class Avaliacao {
 
 
     @Id
+    @GeneratedValue(strategy = GenerationType.AUTO )
+
     private Long id;
 
-    private String avaliacao;
+    private String comentario;
+
+
+
+    //cliente e avaliacao
+    @ManyToOne
+    @JoinColumn(name ="clients_id")
+    private Clients clients ;
+
+
+
+
+
+
 
 
 
@@ -21,39 +38,28 @@ public class Avaliacao {
 
     }
 
-    public Avaliacao(Long id, String avaliacao) {
+    public Avaliacao(Long id, String comentario) {
         this.id = id;
-        this.avaliacao = avaliacao;
+        this.comentario = comentario;
     }
 
     public Long getId() {
         return id;
     }
 
-    public String getAvaliacao() {
-        return avaliacao;
+    public String getComentario() {
+        return comentario;
     }
 
-    public void setAvaliacao(String avaliacao) {
-        this.avaliacao = avaliacao;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (!(o instanceof Avaliacao avaliacao1)) return false;
-        return Objects.equals(getId(), avaliacao1.getId()) && Objects.equals(getAvaliacao(), avaliacao1.getAvaliacao());
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(getId(), getAvaliacao());
+    public void setComentario(String comentario) {
+        this.comentario = comentario;
     }
 
     @Override
     public String toString() {
         return "Avaliacao{" +
                 "id=" + id +
-                ", avaliacao='" + avaliacao + '\'' +
+                ", comentario='" + comentario + '\'' +
                 '}';
     }
 }
