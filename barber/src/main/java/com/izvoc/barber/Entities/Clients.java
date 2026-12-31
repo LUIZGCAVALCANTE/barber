@@ -24,7 +24,7 @@ public class Clients {
     @Column(unique = true, nullable = false)
     private String email;
     @Column(unique = true, nullable = false)
-    private String CPF;
+    private String cpf;
 
 
 
@@ -60,7 +60,7 @@ public class Clients {
         Id = id;
         this.email = email;
         this.name = name;
-        this.CPF = CPF;
+        this.cpf = CPF;
     }
 
 
@@ -73,7 +73,7 @@ public class Clients {
     }
 
     public void setCPF(String CPF) {
-        this.CPF = CPF;
+        this.cpf = CPF;
     }
 
     public Long getId() {
@@ -89,7 +89,7 @@ public class Clients {
     }
 
     public String getCPF() {
-        return CPF;
+        return cpf;
     }
 
 
@@ -113,7 +113,7 @@ public class Clients {
                 "Id=" + Id +
                 ", name='" + name + '\'' +
                 ", email='" + email + '\'' +
-                ", cpf='" + CPF + '\'' +
+                ", cpf='" + cpf + '\'' +
                 '}';
     }
 }

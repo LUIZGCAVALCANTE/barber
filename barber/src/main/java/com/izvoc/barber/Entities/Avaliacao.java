@@ -2,10 +2,6 @@ package com.izvoc.barber.Entities;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-
 @Entity
 @Table(name= "tb_avaliacoes")
 public class Avaliacao {
@@ -15,7 +11,7 @@ public class Avaliacao {
     @GeneratedValue(strategy = GenerationType.AUTO )
 
     private Long id;
-
+    private String cpf;
     private String comentario;
 
 
@@ -25,22 +21,27 @@ public class Avaliacao {
     @JoinColumn(name ="clients_id")
     private Clients clients ;
 
+    public Clients getClients() {
+        return clients;
+    }
 
-
-
-
-
-
-
+    public void setClients(Clients clients) {
+        this.clients = clients;
+    }
 
     public Avaliacao(){
 
 
     }
 
-    public Avaliacao(Long id, String comentario) {
+    public Avaliacao(Long id,     String CPF, String comentario) {
         this.id = id;
+        this.cpf=CPF;
         this.comentario = comentario;
+    }
+
+    public String getCPF() {
+        return cpf;
     }
 
     public Long getId() {

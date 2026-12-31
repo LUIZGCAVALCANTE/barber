@@ -15,7 +15,8 @@ public class AvaliacaoController {
     AvaliacaoService avaService;
 
     @PostMapping("/newComment")
-    public AvaliacaoDTO insertAvaliacao(@RequestBody AvaliacaoDTO avaDTO){
+    public AvaliacaoDTO insertAvaliacao(@RequestBody AvaliacaoDTO avaDTO)
+    {
         return avaService.insertAvaliacao(avaDTO);
     }
 

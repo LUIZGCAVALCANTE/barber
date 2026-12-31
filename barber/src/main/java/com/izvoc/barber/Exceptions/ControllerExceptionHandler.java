@@ -33,7 +33,7 @@ return ResponseEntity.status(status).body(err);
 
         HttpStatus status = HttpStatus.UNPROCESSABLE_ENTITY;
         ValidationError err =
-                new ValidationError(Instant.now(),status.value(),"Dados invalidos tenha atenção",
+                new ValidationError(Instant.now(),status.value(),"Dados invalidos tenha atenção ",
                         request.getRequestURI());
                 for( FieldError f:  e.getBindingResult().getFieldErrors()){
                     err.addError(f.getField(), f.getDefaultMessage());
